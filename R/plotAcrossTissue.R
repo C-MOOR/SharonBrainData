@@ -16,7 +16,7 @@ plotAcrossTissue <- function( x ) {
   df$tissue<- fct_relevel( factor( df$tissue), "STR", "PFC")
   ggplot( df ) +
     stat_summary( aes( tissue, counts ), fun = mean, geom = "col", fill = "grey55" ) +
-    geom_jitter( aes( tissue, counts ), width = 0.15, size = 1.2, color = "grey15" ) +
+    geom_jitter( aes( tissue, counts ), width = 0.15, size = 1.2, color = "grey15", alpha = 0.6, height = 0 ) +
     ggtitle(paste(x,"(Tissue)")) +
     xlab("Samples") +
     ylab("Average normalized counts") +

@@ -17,7 +17,7 @@ plotAcrossHostDonor<- function( x ) {
   df$host_donor_tissue <- fct_relevel( factor( df$host_donor_tissue), "TD_1_STR","TD_2_STR","TD_3_STR","TD_1_PFC", "TD_2_PFC", "TD_3_PFC")
   ggplot( df ) +
     stat_summary( aes( host_donor_tissue, counts ), fun = mean, geom = "col", fill = "grey55" ) +
-    geom_jitter( aes( host_donor_tissue, counts ), width = 0.15, size = 1.2, color = "grey15" ) +
+    geom_jitter( aes( host_donor_tissue, counts ), width = 0.15, size = 1.2, color = "grey15", alpha = 0.6, height = 0 ) +
     ggtitle(paste(x,"(Human host donor)")) +
     xlab("Samples") +
     ylab("Average normalized counts") +
