@@ -19,8 +19,10 @@ plotAcrossMice <- function( x ) {
                                 "PFC_TD_2_1", "PFC_TD_2_2", "PFC_TD_2_3","PFC_TD_2_4",
                                 "PFC_TD_3_1","PFC_TD_3_2","PFC_TD_3_3","PFC_TD_3_4","PFC_TD_3_5","PFC_TD_3_6","PFC_TD_3_7")
   ggplot( df ) +
-    geom_bar( aes( bio_sample, counts ), stat="identity" ) +
-    ggtitle(x)+
+    stat_summary( aes( bio_sample, counts ), fun = mean, geom = "col", fill = "grey55" ) +
+    ggtitle(paste(x,"(Mice)")) +
+    xlab("Samples") +
+    ylab("Average normalized counts") +
     theme_bw() +
     theme( axis.text.x = element_text( angle=90, vjust=0.5 ) )
 }
